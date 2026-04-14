@@ -11,7 +11,7 @@ export function ensureNonEmptyString(name: string, value: string | undefined | n
 }
 
 export function ensurePositiveInteger(name: string, value: number | undefined | null): number {
-  if (!Number.isInteger(value) || (value ?? 0) <= 0) {
+  if (value === undefined || value === null || !Number.isInteger(value) || value <= 0) {
     throw new HeroSmsValidationError(`${name} must be a positive integer`, { field: name });
   }
 
