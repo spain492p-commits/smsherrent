@@ -1,0 +1,22 @@
+[Unit]
+Description=HeroSMS Telegram Bot
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/herosms-telegram-bot
+EnvironmentFile=/opt/herosms-telegram-bot/.env
+ExecStart=/usr/bin/node /opt/herosms-telegram-bot/dist/index.js
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=15
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
